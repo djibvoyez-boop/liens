@@ -1,1 +1,101 @@
-
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Djibril Voyez — Liens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,700;1,800&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#00843d; --ink:#111; --paper:#f4f1ea; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { min-height:100%; }
+  body {
+    background:var(--paper); color:var(--ink);
+    font-family:'Jost', 'Futura', sans-serif;
+    min-height:100vh; position:relative; overflow-x:hidden;
+  }
+  .flora { position:fixed; right:-40px; bottom:-20px; width:min(720px, 115vw); height:auto; pointer-events:none; }
+  main {
+    position:relative; z-index:1;
+    max-width:560px; padding:56px 24px 64px;
+    display:flex; flex-direction:column; align-items:flex-start; gap:40px;
+  }
+  .bars { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  .bar {
+    display:inline-block; background:var(--green); color:#fff;
+    font-weight:800; font-style:italic; text-transform:uppercase;
+    line-height:1; letter-spacing:-0.01em; padding:4px 14px 6px 10px;
+  }
+  h1 .bar { font-size:clamp(48px, 14vw, 88px); }
+  .tag {
+    display:inline-block; background:var(--ink); color:#fff;
+    font-weight:700; font-size:15px; text-transform:uppercase; letter-spacing:.03em;
+    line-height:1; padding:6px 10px;
+  }
+  nav { display:flex; flex-direction:column; align-items:flex-start; gap:14px; width:100%; }
+  nav a {
+    display:flex; flex-direction:column; gap:4px; text-decoration:none; color:var(--ink);
+    background:#fff; border:2px solid var(--ink); padding:14px 18px 16px; min-width:min(100%, 340px);
+    transition: background .15s, color .15s, transform .15s;
+  }
+  nav a .t { font-weight:800; font-style:italic; text-transform:uppercase; font-size:clamp(18px, 5.2vw, 22px); line-height:1.05; }
+  nav a .u { font-weight:500; font-size:15px; }
+  nav a:hover, nav a:focus-visible { background:var(--green); color:#fff; border-color:var(--green); outline:none; transform:translateX(4px); }
+  nav a:focus-visible { box-shadow:0 0 0 3px var(--ink); }
+  footer { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  footer .tag { background:#fff; color:var(--ink); }
+  footer a { color:inherit; text-decoration:none; }
+  @media (prefers-reduced-motion: reduce) { nav a { transition:none; } nav a:hover { transform:none; } }
+</style>
+</head>
+<body>
+<svg class="flora" aria-hidden="true" viewBox="100 0 230 215" fill="none" stroke="#111" stroke-width="1" stroke-linecap="round" opacity="0.85">
+  <path d="M150 215 C 170 160, 120 130, 170 95 S 250 62, 246 30"/>
+  <path d="M200 215 C 215 170, 262 160, 250 118 S 214 74, 282 48"/>
+  <path d="M262 215 C 256 182, 302 172, 300 134"/>
+  <path d="M110 208 C 160 192, 140 150, 192 150 S 244 186, 330 156"/>
+  <path d="M232 208 C 250 196, 292 200, 330 186"/>
+  <g transform="translate(170 95) rotate(-150)"><path d="M0 0 C 8 -10, 26 -10, 36 0 C 26 10, 8 10, 0 0 Z"/><path d="M3 0 L 30 0" stroke-width="0.6"/></g>
+  <g transform="translate(250 118) rotate(-20)"><path d="M0 0 C 8 -10, 26 -10, 36 0 C 26 10, 8 10, 0 0 Z"/><path d="M3 0 L 30 0" stroke-width="0.6"/></g>
+  <g transform="translate(192 150) rotate(-110)"><path d="M0 0 C 7 -8, 22 -8, 30 0 C 22 8, 7 8, 0 0 Z"/><path d="M3 0 L 25 0" stroke-width="0.6"/></g>
+  <g transform="translate(300 134) rotate(-70)"><path d="M0 0 C 7 -8, 22 -8, 30 0 C 22 8, 7 8, 0 0 Z"/></g>
+  <g transform="translate(282 40)">
+    <ellipse cx="0" cy="-13" rx="6" ry="13"/>
+    <ellipse cx="0" cy="-13" rx="6" ry="13" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-13" rx="6" ry="13" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-13" rx="6" ry="13" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-13" rx="6" ry="13" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="4" fill="#111"/>
+  </g>
+  <g transform="translate(246 26)"><path d="M0 4 C -7 -4, -4 -16, 0 -20 C 4 -16, 7 -4, 0 4 Z"/><path d="M0 4 C -10 0, -12 -8, -10 -12 M0 4 C 10 0, 12 -8, 10 -12"/></g>
+  <g transform="translate(300 128)">
+    <ellipse cx="0" cy="-8" rx="4" ry="8"/>
+    <ellipse cx="0" cy="-8" rx="4" ry="8" transform="rotate(90)"/>
+    <ellipse cx="0" cy="-8" rx="4" ry="8" transform="rotate(180)"/>
+    <ellipse cx="0" cy="-8" rx="4" ry="8" transform="rotate(270)"/>
+    <circle cx="0" cy="0" r="2.5" fill="#111"/>
+  </g>
+</svg>
+<main>
+  <div class="bars">
+    <h1 class="bars"><span class="bar">Djibril</span><span class="bar">Voyez</span></h1>
+    <span class="tag">Designer, artiste et enseignant.</span>
+  </div>
+  <nav aria-label="Mes sites">
+    <a href="https://djibrilvoyez.com">
+      <span class="t">Du ciel à la terre&nbsp;→</span>
+      <span class="u">djibrilvoyez.com</span>
+    </a>
+    <a href="https://studia.maisongaliaa.fr">
+      <span class="t">Studia — Maison Galiaa&nbsp;→</span>
+      <span class="u">studia.maisongaliaa.fr</span>
+    </a>
+  </nav>
+  <footer>
+    <a class="tag" href="mailto:contact@djibrilvoyez.com">contact@djibrilvoyez.com</a>
+    <span class="tag">Berlin</span>
+  </footer>
+</main>
+</body>
+</html>
