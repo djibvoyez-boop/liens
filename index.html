@@ -54,7 +54,6 @@
   .spectrum .handle::before { content:''; position:absolute; inset:-18px -6px; }
   .spectrum .handle:active { cursor:grabbing; }
   .spectrum .handle:focus-visible { outline:2px solid var(--sun); outline-offset:6px; }
-  .hint { display:block; text-align:right; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); opacity:calc(1 - var(--p) * 2); height:0; transform:translateY(8px); pointer-events:none; }
   .stack { display:grid; }
   .stack > * { grid-area:1 / 1; }
   .face { transform:translateX(calc(var(--p) * -36px)); opacity:calc(1 - var(--p) * 1.7); }
@@ -122,7 +121,6 @@
   <div class="spectrum" id="spectrum">
     <button class="handle" id="handle" type="button" role="slider" aria-label="Glisser pour lire une description de chaque site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></button>
   </div>
-  <span class="hint" id="hint" aria-hidden="true">← Glisse</span>
 
   <nav aria-label="Mes sites" id="sites" data-p="0">
     <ol>
@@ -153,12 +151,12 @@
 <script>
   // Barre de spectre : on la glisse vers la gauche, les titres laissent place à une phrase sur chaque site
   (function () {
-    var bar = document.getElementById('spectrum'), h = document.getElementById('handle'), nav = document.getElementById('sites'), hint = document.getElementById('hint');
+    var bar = document.getElementById('spectrum'), h = document.getElementById('handle'), nav = document.getElementById('sites');
     var p = 0, drag = null, anim = 0;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function set(v) {
       p = Math.max(0, Math.min(1, v));
-      [bar, nav, hint].forEach(function (el) { el.style.setProperty('--p', p.toFixed(4)); });
+      [bar, nav].forEach(function (el) { el.style.setProperty('--p', p.toFixed(4)); });
       nav.setAttribute('data-p', p <= 0.001 ? '0' : p >= 0.999 ? '1' : 'mid');
       h.setAttribute('aria-valuenow', Math.round(p * 100));
       h.setAttribute('aria-valuetext', p > .5 ? 'Descriptions affichées' : 'Titres affichés');
