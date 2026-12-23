@@ -79,14 +79,6 @@
   .nl .msg.ok { color:var(--moss); } .nl .msg.err { color:#e0846f; }
   @media (max-width:420px) { .nl { padding-left:0; } }
 
-  /* Fusée de la newsletter */
-  .launch { position:fixed; inset:0; pointer-events:none; z-index:20; perspective:900px; overflow:hidden; }
-  .rocket { position:absolute; left:0; top:0; width:56px; height:56px; transform-style:preserve-3d; will-change:transform, opacity; }
-  .rocket svg { width:100%; height:100%; overflow:visible; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
-  .rocket .flame { transform-origin:28px 44px; animation:flick .09s infinite alternate; }
-  @keyframes flick { from { transform:scale(1,1); } to { transform:scale(.8,1.35); } }
-  .puff { position:absolute; width:10px; height:10px; border-radius:50%; background:var(--paper); opacity:.5; pointer-events:none; }
-
   /* Contact */
   .contact { margin-top:56px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding-left:50px; }
   .contact .k { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
@@ -142,53 +134,7 @@
 
   <div class="meta foot"><span>Atelier à Berlin</span><span>© Djibril Voyez</span></div>
 </main>
-<div class="launch" id="launch" aria-hidden="true" hidden>
-  <div class="rocket" id="rocket">
-    <svg viewBox="0 0 56 56">
-      <g transform="rotate(45 28 28)">
-        <path class="flame" d="M23 44 Q28 58 33 44 Z" fill="#f0902e"/>
-        <path class="flame" d="M25.5 44 Q28 52 30.5 44 Z" fill="#e9d23c"/>
-        <path d="M20 36 L14 46 L22 42 Z M36 36 L42 46 L34 42 Z" fill="#e9b43c" stroke="#0e1119" stroke-width="1.2"/>
-        <path d="M28 4 C 37 13, 37 32, 34 44 L22 44 C 19 32, 19 13, 28 4 Z" fill="#f1e8d6" stroke="#0e1119" stroke-width="1.4"/>
-        <circle cx="28" cy="20" r="4.6" fill="#4f7fc2" stroke="#0e1119" stroke-width="1.4"/>
-        <path d="M23 9 Q28 6 33 9" fill="none" stroke="#e0463a" stroke-width="2.4"/>
-      </g>
-    </svg>
-  </div>
-</div>
 <script>
-  // Fusée : s'envole au loin depuis le bouton, puis revient traverser l'écran
-  function launch(from) {
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var box = document.getElementById('launch'), r = document.getElementById('rocket');
-    if (!r.animate) return;
-    box.hidden = false;
-    var b = from.getBoundingClientRect(), W = innerWidth, H = innerHeight;
-    var x0 = b.left + b.width / 2 - 28, y0 = b.top - 40;
-    var puffT = setInterval(function () {
-      var p = r.getBoundingClientRect(); if (!p.width) return;
-      var d = document.createElement('span'); d.className = 'puff';
-      var s = Math.max(.3, p.width / 56);
-      d.style.left = (p.left + p.width * .2) + 'px'; d.style.top = (p.top + p.height * .8) + 'px';
-      box.appendChild(d);
-      d.animate([{ transform: 'scale(' + s + ')', opacity: .55 }, { transform: 'scale(' + (s * 3) + ') translate(-6px,8px)', opacity: 0 }], { duration: 900, easing: 'ease-out' }).onfinish = function () { d.remove(); };
-    }, 45);
-    var anim = r.animate([
-      // décollage depuis le bouton
-      { transform: 'translate3d(' + x0 + 'px,' + y0 + 'px,0) rotateZ(0deg) scale(1)', opacity: 1, offset: 0 },
-      { transform: 'translate3d(' + (x0 + 10) + 'px,' + (y0 - 40) + 'px,0) rotateZ(-6deg) scale(1.05)', opacity: 1, offset: .08 },
-      // s'éloigne au loin, vers le haut à droite, en rapetissant
-      { transform: 'translate3d(' + (W * .78) + 'px,' + (H * .08) + 'px,-1400px) rotateZ(-10deg) rotateY(25deg) scale(.6)', opacity: 1, offset: .38 },
-      { transform: 'translate3d(' + (W * .82) + 'px,' + (H * .05) + 'px,-2600px) rotateZ(-12deg) rotateY(30deg) scale(.3)', opacity: 0, offset: .46 },
-      // revient de loin, à gauche, et traverse l'écran en grossissant
-      { transform: 'translate3d(' + (-W * .1) + 'px,' + (H * .62) + 'px,-1800px) rotateZ(10deg) rotateY(-20deg) scale(.4)', opacity: 0, offset: .5 },
-      { transform: 'translate3d(' + (W * .15) + 'px,' + (H * .48) + 'px,-600px) rotateZ(8deg) rotateY(-10deg) scale(.8)', opacity: 1, offset: .62 },
-      { transform: 'translate3d(' + (W * .6) + 'px,' + (H * .3) + 'px,120px) rotateZ(4deg) rotateY(0deg) scale(1.6)', opacity: 1, offset: .84 },
-      { transform: 'translate3d(' + (W * 1.15) + 'px,' + (H * .14) + 'px,260px) rotateZ(2deg) scale(2.2)', opacity: 1, offset: 1 }
-    ], { duration: 3200, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'forwards' });
-    anim.onfinish = function () { clearInterval(puffT); setTimeout(function () { box.hidden = true; [].forEach.call(box.querySelectorAll('.puff'), function (d) { d.remove(); }); }, 900); };
-  }
-
   // Inscription à la newsletter de djibrilvoyez.com (même envoi que le formulaire du blog)
   (function () {
     var f = document.getElementById('nl-form'), m = document.getElementById('nl-msg'), b = f.querySelector('button');
@@ -197,7 +143,6 @@
       var v = f.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { m.className = 'msg err'; m.textContent = 'Vérifie ton adresse e-mail.'; f.email.focus(); return; }
       b.disabled = true; m.className = 'msg'; m.textContent = 'Envoi…';
-      launch(b);
       fetch('https://djibrilvoyez.com/api/form.php', {
         method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({ form: 'Newsletter', page: 'liens (djibvoyez-boop.github.io)', fields: { Email: v } })
