@@ -23,8 +23,26 @@
 <meta name="twitter:image" content="https://hello.djibrilvoyez.com/assets/og.jpg">
 <link rel="preload" href="assets/Sua-XBold.ttf" as="font" type="font/ttf" crossorigin>
 <script>
-  // Thème : Nuit par défaut, Clair si on l'a choisi (mémorisé sur cet appareil)
-  try { if (localStorage.getItem('theme') === 'clair') document.documentElement.setAttribute('data-theme', 'clair'); } catch (e) {}
+  // Thème automatique :
+  // - téléphone en mode sombre : toujours Nuit ;
+  // - sinon selon l'heure du visiteur : Clair de 7 h à 19 h, Nuit le reste du temps ;
+  // - un choix fait avec le bouton lune/soleil l'emporte jusqu'au lendemain.
+  window.themeAuto = function () {
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    var h = new Date().getHours();
+    return (!dark && h >= 7 && h < 19) ? 'clair' : 'nuit';
+  };
+  window.themeChoisi = function () {
+    try {
+      var c = JSON.parse(localStorage.getItem('theme-choix') || 'null');
+      if (c && c.jour === new Date().toDateString()) return c.theme;
+    } catch (e) {}
+    return null;
+  };
+  (function () {
+    var t = window.themeChoisi() || window.themeAuto();
+    if (t === 'clair') document.documentElement.setAttribute('data-theme', 'clair');
+  })();
 </script>
 <style>
   @font-face { font-family:'Sua'; src:url('assets/Sua-Regular.ttf') format('truetype'); font-weight:400; font-display:swap; }
@@ -179,22 +197,30 @@
   <div class="meta foot"><span>Atelier à Berlin</span><span>© Djibril Voyez</span></div>
 </main>
 <script>
-  // Bouton Nuit / Clair
+  // Bouton Nuit / Clair, et mise à jour automatique (heure, réglage du téléphone)
   (function () {
     var b = document.getElementById('theme'), root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
-    function sync() {
-      var clair = root.getAttribute('data-theme') === 'clair';
+    function apply(t) {
+      if (t === 'clair') root.setAttribute('data-theme', 'clair'); else root.removeAttribute('data-theme');
+      var clair = t === 'clair';
       b.setAttribute('aria-pressed', String(clair));
       b.setAttribute('aria-label', clair ? 'Passer en mode nuit' : 'Passer en mode clair');
       meta.setAttribute('content', clair ? '#f3f0e9' : '#2a2b35');
     }
+    function refresh() { apply(window.themeChoisi() || window.themeAuto()); }
     b.addEventListener('click', function () {
-      var clair = root.getAttribute('data-theme') !== 'clair';
-      if (clair) root.setAttribute('data-theme', 'clair'); else root.removeAttribute('data-theme');
-      try { localStorage.setItem('theme', clair ? 'clair' : 'nuit'); } catch (e) {}
-      sync();
+      var t = root.getAttribute('data-theme') === 'clair' ? 'nuit' : 'clair';
+      try { localStorage.setItem('theme-choix', JSON.stringify({ theme: t, jour: new Date().toDateString() })); } catch (e) {}
+      apply(t);
     });
-    sync();
+    try { localStorage.removeItem('theme'); } catch (e) {}
+    if (window.matchMedia) {
+      var mq = matchMedia('(prefers-color-scheme: dark)');
+      if (mq.addEventListener) mq.addEventListener('change', refresh); else if (mq.addListener) mq.addListener(refresh);
+    }
+    setInterval(refresh, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+    refresh();
   })();
 </script>
 <script>
