@@ -7,8 +7,9 @@
 <title>Djibril Voyez — Liens</title>
 <meta name="description" content="Djibril Voyez — designer, artiste et enseignant. Du ciel à la terre, Studia by MAISON GALIAA, Atelier.">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192-nuit.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192-clair.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32-nuit.png" id="fav-theme">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="canonical" href="https://hello.djibrilvoyez.com/">
 <meta property="og:type" content="website">
@@ -39,9 +40,15 @@
     } catch (e) {}
     return null;
   };
+  // Favicon de l'onglet : suit le thème de la page (clair ou nuit)
+  window.favTheme = function (t) {
+    var l = document.getElementById('fav-theme');
+    if (l) l.href = '/assets/favicon-32-' + (t === 'clair' ? 'clair' : 'nuit') + '.png';
+  };
   (function () {
     var t = window.themeChoisi() || window.themeAuto();
     if (t === 'clair') document.documentElement.setAttribute('data-theme', 'clair');
+    window.favTheme(t);
   })();
 </script>
 <style>
@@ -208,6 +215,7 @@
       b.setAttribute('aria-pressed', String(clair));
       b.setAttribute('aria-label', clair ? 'Passer en mode nuit' : 'Passer en mode clair');
       meta.setAttribute('content', clair ? '#f3f0e9' : '#2a2b35');
+      window.favTheme(t);
     }
     function refresh() { apply(window.themeChoisi() || window.themeAuto()); }
     b.addEventListener('click', function () {
