@@ -97,7 +97,8 @@
   .socials a:hover, .socials a:focus-visible { transform:scale(1.08); }
 
   /* Barre de palette, à glisser */
-  .spectrum { position:relative; height:1px; margin:48px 0 6px; background:var(--rule); --p:0; }
+  .hint { display:block; margin-top:40px; text-align:right; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); opacity:calc(1 - var(--p, 0) * 2); pointer-events:none; }
+  .spectrum { position:relative; height:1px; margin:10px 0 6px; background:var(--rule); --p:0; }
   .spectrum .handle {
     position:absolute; top:-2px; width:38%; height:5px; background:var(--bar); border-radius:3px;
     left:calc(62% * (1 - var(--p))); cursor:grab; touch-action:none; border:0; padding:0;
@@ -166,6 +167,7 @@
     </ul>
   </div>
 
+  <span class="hint" id="hint" aria-hidden="true">← Glisse</span>
   <div class="spectrum" id="spectrum">
     <button class="handle" id="handle" type="button" role="slider" aria-label="Glisser pour lire une description de chaque site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></button>
   </div>
@@ -226,12 +228,12 @@
 <script>
   // Barre de spectre : on la glisse vers la gauche, les titres laissent place à une phrase sur chaque site
   (function () {
-    var bar = document.getElementById('spectrum'), h = document.getElementById('handle'), nav = document.getElementById('sites');
+    var bar = document.getElementById('spectrum'), h = document.getElementById('handle'), nav = document.getElementById('sites'), hint = document.getElementById('hint');
     var p = 0, drag = null, anim = 0;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function set(v) {
       p = Math.max(0, Math.min(1, v));
-      [bar, nav].forEach(function (el) { el.style.setProperty('--p', p.toFixed(4)); });
+      [bar, nav, hint].forEach(function (el) { el.style.setProperty('--p', p.toFixed(4)); });
       nav.setAttribute('data-p', p <= 0.001 ? '0' : p >= 0.999 ? '1' : 'mid');
       h.setAttribute('aria-valuenow', Math.round(p * 100));
       h.setAttribute('aria-valuetext', p > .5 ? 'Descriptions affichées' : 'Titres affichés');
